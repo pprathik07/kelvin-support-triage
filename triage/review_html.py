@@ -165,8 +165,10 @@ def _badges(case):
     if lead["outcome"] == "NEEDS_HUMAN" and case["draft"]:
         out.append("Holding reply ready")
     tags = "".join(f'<span class="tag">{ESC(b)}</span>' for b in out)
-    if "data_conflict" in f:
+    if "data_conflict" in f:      # the window has ended and the two sources disagree
         tags = '<span class="tag warn">Data conflict</span>' + tags
+    elif "visit_at_risk" in f:    # nobody has come yet, but the window is still open
+        tags = '<span class="tag warn">Visit at risk</span>' + tags
     return tags
 
 

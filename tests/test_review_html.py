@@ -188,12 +188,14 @@ class ReviewHtml(unittest.TestCase):
         for word in ("ago", "stale", "Date.now", "days old"):
             self.assertNotIn(word, self.page)
 
-    def test_data_conflict_shows_both_sides(self):
+    def test_visit_at_risk_shows_both_sides(self):
+        """The SR-40112 emails came before the 13:00 window end: at risk, not (yet) a data conflict."""
         card = self.card("m01 m07 m15")
-        self.assertIn("Data conflict", card)
-        self.assertIn("Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · "
+        self.assertIn("Visit at risk", card)
+        self.assertNotIn("Data conflict", card)
+        self.assertIn("Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM (window still open) · "
                       "Customer: “Still nobody.” (m07, 09:41)", text(card))
-        self.assertNotIn("Data conflict", self.card("m12 m22"))  # visit is tomorrow: nothing missed yet
+        self.assertNotIn("Visit at risk", self.card("m12 m22"))  # visit is tomorrow: nothing missed yet
 
     def test_thread_timeline_uses_only_the_emails_own_words(self):
         card = self.card("m01 m07 m15")

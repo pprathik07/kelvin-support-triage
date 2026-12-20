@@ -16,8 +16,8 @@ Received 08:02 · status · SR-40112 (scheduled)
 
 **Why:** Customer has written 3 times about SR-40112 today (m01, m07, m15). Contact them from the ticket; send one reply for the whole thread.
 **Source:** SR-40112, ticket export 07:00
-**Data conflict:** Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · Customer: “Still nobody.” (m07, 09:41)
-**Flags:** data_conflict, repeat_contact
+**Visit at risk:** Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM (window still open) · Customer: “Still nobody.” (m07, 09:41)
+**Flags:** visit_at_risk, repeat_contact
 
 #### m07 · Re: Where is my technician? · P1 → Dispatch
 Received 09:41 · status · SR-40112 (scheduled)
@@ -26,8 +26,8 @@ Received 09:41 · status · SR-40112 (scheduled)
 
 **Why:** Customer has written 3 times about SR-40112 today (m01, m07, m15). Contact them from the ticket; send one reply for the whole thread.
 **Source:** SR-40112, ticket export 07:00
-**Data conflict:** Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · Customer: “Still nobody.” (m07, 09:41)
-**Flags:** data_conflict, repeat_contact
+**Visit at risk:** Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM (window still open) · Customer: “Still nobody.” (m07, 09:41)
+**Flags:** visit_at_risk, repeat_contact
 
 #### m15 · Re: Re: Where is my technician? · P1 → Dispatch
 Received 12:22 · status · SR-40112 (scheduled)
@@ -36,8 +36,8 @@ Received 12:22 · status · SR-40112 (scheduled)
 
 **Why:** Customer has written 3 times about SR-40112 today (m01, m07, m15). Contact them from the ticket; send one reply for the whole thread.
 **Source:** SR-40112, ticket export 07:00
-**Data conflict:** Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · Customer: “Still nobody.” (m07, 09:41)
-**Flags:** data_conflict, repeat_contact
+**Visit at risk:** Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM (window still open) · Customer: “Still nobody.” (m07, 09:41)
+**Flags:** visit_at_risk, repeat_contact
 
 ### m03 · washing machine leaking AGAIN · P1 → Service manager
 Received 08:31 · legal_or_repeat_failure · SR-39877 (closed)

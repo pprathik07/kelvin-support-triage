@@ -63,7 +63,7 @@ def decide(row, ticket, thread):
         phone_note = (f" The phone number shown here ends in {endings[0]}; "
                       f"get the full number from {where}.")
     if row.get("conflict"):
-        flags.append("data_conflict")
+        flags.append("visit_at_risk" if row.get("_conflict_kind") == "at_risk" else "data_conflict")
 
     # 1. Dangerous to auto-answer: always a person, top priority.
     if cat == "safety":
@@ -91,9 +91,19 @@ def decide(row, ticket, thread):
                        f"Visit for {tid} was today, {ticket['slot']}, and the slot had ended when the "
                        f"customer wrote. Likely missed visit.", flags=flags + ["missed_slot"])
     if valid and row.get("conflict"):
+        if row.get("_conflict_kind") == "at_risk":
+            return _result(HUMAN, "P2", "Dispatch",
+                           f"The customer says nobody has come yet, and the visit window for {tid} is still open "
+                           f"(ends {ticket['slot'].split('-')[1]}). Check with the technician before replying.",
+                           flags=flags)
         return _result(HUMAN, "P2", "Dispatch",
                        f"The customer says the visit didn't happen, but the export says {tid} is scheduled. "
                        f"Check with the technician before replying.", flags=flags)
+    others = [t for t in row.get("_all_tickets", []) if t != tid]
+    if others:
+        return _result(HUMAN, "P2", "Support",
+                       f"Mentions more than one ticket ({', '.join([tid] + others)}). Answer each from its own "
+                       f"ticket; a template would only cover {tid}.", flags=flags + ["multiple_tickets"])
 
     # 3. Not from a customer.
     if cat == "vendor_invoice":
@@ -123,6 +133,14 @@ def decide(row, ticket, thread):
                            f"(This tool never changes tickets.)", flags=flags)
         return _result(HUMAN, "P3", "Support",
                        f"Cancel request for {tid or 'unknown ticket'}. (This tool never changes tickets.)", flags=flags)
+    if cat == "reschedule":
+        soon = (ticket and ticket.get("status") == "scheduled" and ticket.get("visit_date")
+                and ticket["visit_date"] <= received.date() + timedelta(days=1))
+        when = (f" The current visit is {templates.relative_day(ticket['visit_date'], received.date())}, "
+                f"{templates.format_slot(ticket['slot'])}." if soon else "")
+        return _result(HUMAN, "P2" if soon else "P3", "Dispatch",
+                       f"Asks to move the visit for {tid or 'unknown ticket'} ({row['why']}).{when} "
+                       f"Dispatch to agree a new slot. (This tool never changes tickets.)", flags=flags)
     if cat == "new_request":
         return _result(HUMAN, "P3", "Support",
                        "New installation/booking request. There's no installation process in the data we have.",
@@ -167,4 +185,8 @@ def decide(row, ticket, thread):
         return _result(HUMAN, "P2", "Support",
                        f"{tid} status '{ticket['status']}' has no reply template.", flags=flags)
 
+    if tid:
+        return _result(HUMAN, "P3", "Support",
+                       f"Quotes {tid} but doesn't ask about the visit, so no template fits. A person reads it.",
+                       flags=flags)
     return _result(HUMAN, "P3", "Support", "Didn't match any rule; needs a person to read it.", flags=flags)

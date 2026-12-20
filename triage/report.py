@@ -83,7 +83,8 @@ def _render_block(block):
         lines.append(f"**Why:** {r['reason']}")
         lines.append(f"**Source:** {r['source']}")
         if r.get("conflict"):
-            lines.append(f"**Data conflict:** {r['conflict']}")
+            label = "Visit at risk" if "visit_at_risk" in r["flags"] else "Data conflict"
+            lines.append(f"**{label}:** {r['conflict']}")
         if r["flags"]:
             lines.append(f"**Flags:** {', '.join(r['flags'])}")
         if r["draft_reply"]:

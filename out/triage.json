@@ -14,14 +14,14 @@
     "pii_redacted": [],
     "thread_key": "SR-40112",
     "source": "SR-40112, ticket export 07:00",
-    "conflict": "Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · Customer: “Still nobody.” (m07, 09:41)",
+    "conflict": "Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM (window still open) · Customer: “Still nobody.” (m07, 09:41)",
     "outcome": "NEEDS_HUMAN",
     "priority": "P1",
     "route": "Dispatch",
     "reason": "Customer has written 3 times about SR-40112 today (m01, m07, m15). Contact them from the ticket; send one reply for the whole thread.",
     "draft_reply": "",
     "flags": [
-      "data_conflict",
+      "visit_at_risk",
       "repeat_contact"
     ]
   },
@@ -164,14 +164,14 @@
     "pii_redacted": [],
     "thread_key": "SR-40112",
     "source": "SR-40112, ticket export 07:00",
-    "conflict": "Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · Customer: “Still nobody.” (m07, 09:41)",
+    "conflict": "Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM (window still open) · Customer: “Still nobody.” (m07, 09:41)",
     "outcome": "NEEDS_HUMAN",
     "priority": "P1",
     "route": "Dispatch",
     "reason": "Customer has written 3 times about SR-40112 today (m01, m07, m15). Contact them from the ticket; send one reply for the whole thread.",
     "draft_reply": "",
     "flags": [
-      "data_conflict",
+      "visit_at_risk",
       "repeat_contact"
     ]
   },
@@ -360,14 +360,14 @@
     "pii_redacted": [],
     "thread_key": "SR-40112",
     "source": "SR-40112, ticket export 07:00",
-    "conflict": "Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · Customer: “Still nobody.” (m07, 09:41)",
+    "conflict": "Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM (window still open) · Customer: “Still nobody.” (m07, 09:41)",
     "outcome": "NEEDS_HUMAN",
     "priority": "P1",
     "route": "Dispatch",
     "reason": "Customer has written 3 times about SR-40112 today (m01, m07, m15). Contact them from the ticket; send one reply for the whole thread.",
     "draft_reply": "",
     "flags": [
-      "data_conflict",
+      "visit_at_risk",
       "repeat_contact"
     ]
   },

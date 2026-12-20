@@ -25,11 +25,22 @@ def _no_show_sentence(body, rules=None):
     return ""
 
 
-def find_conflict(thread_rows):
-    """Export says 'scheduled' but the customer says nobody came -> one line showing both sides.
+def _slot_ended(ticket, received):
+    """True once the visit's window is over at the time of the email."""
+    if ticket["visit_date"] < received.date():
+        return True
+    if ticket["visit_date"] > received.date() or not ticket.get("slot"):
+        return False
+    hour, minute = (int(x) for x in ticket["slot"].split("-")[1].split(":"))
+    return (received.hour, received.minute) >= (hour, minute)
 
-    Only counts when the visit date is on or before the email's date (a visit due tomorrow
-    can't have been missed yet). Quotes the customer's latest such email.
+
+def find_conflict(thread_rows):
+    """Export says 'scheduled' but the customer says nobody came -> (kind, one line showing both sides).
+
+    kind is 'conflict' once the visit window has ended (the two sources really disagree), or
+    'at_risk' while the window is still open (nobody has come *yet*; the visit may still happen).
+    A visit due on a later day can't have been missed, so it gives ('', ''). Quotes the latest such email.
     """
     for r in sorted(thread_rows, key=lambda r: r["received"], reverse=True):
         t = r["_ticket"]
@@ -37,11 +48,14 @@ def find_conflict(thread_rows):
             continue
         if t["visit_date"] > r["received"].date():
             continue
+        ended = _slot_ended(t, r["received"])
         when = relative_day(t["visit_date"], r["received"].date())
         slot = f", {format_slot(t['slot'])}" if t.get("slot") else ""
-        return (f"Ticket export: scheduled for {when}{slot} · "
+        window = "" if ended else " (window still open)"
+        return ("conflict" if ended else "at_risk",
+                f"Ticket export: scheduled for {when}{slot}{window} · "
                 f"Customer: \u201c{r['_no_show']}\u201d ({r['id']}, {r['received'].strftime('%H:%M')})")
-    return ""
+    return "", ""
 
 
 def _source(ticket_id, ticket_valid, ticket, orders, export_label):
@@ -102,6 +116,7 @@ def analyse(msg, tickets, rules=None, exported_at=None):
         "source": _source(ticket_id, ticket_valid, ticket, orders, export_label),
         "conflict": "",
         "_ticket": ticket,
+        "_all_tickets": list(dict.fromkeys(valid_ids)),  # every distinct valid ticket in the email
         "_no_show": _no_show_sentence(body, rules),
     }
 
@@ -120,7 +135,7 @@ def triage_message(msg, tickets, thread=None, rules=None, exported_at=None):
     Defaults to just this email.
     """
     analysed = analyse(msg, tickets, rules, exported_at)
-    analysed["conflict"] = find_conflict([analysed])
+    analysed["_conflict_kind"], analysed["conflict"] = find_conflict([analysed])
     return _finish(analysed, thread or [msg["id"]])
 
 
@@ -136,10 +151,10 @@ def run(messages, tickets, rules=None, exported_at=None):
     for r in rows:
         by_thread.setdefault(r["thread_key"], []).append(r)
     for members in by_thread.values():
-        conflict = find_conflict(members)
+        kind, conflict = find_conflict(members)
         ordered = sorted(members, key=lambda r: r["received"])
         for r in members:
-            r["conflict"] = conflict
+            r["_conflict_kind"], r["conflict"] = kind, conflict
             # One reply per thread: it answers every email and is dated from the latest one.
             r["_thread_bodies"] = [m["body"] for m in ordered]
             r["_reply_date"] = ordered[-1]["received"].date()

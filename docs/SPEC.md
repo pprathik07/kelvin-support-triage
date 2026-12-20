@@ -58,7 +58,12 @@ Openings (added later):
 - `triage.json` and `triage.csv`: **24 rows**, one per message, with: `id, received, subject, category, ticket_id, ticket_status, outcome, priority, route, reason, draft_reply, thread_key, flags, pii_redacted`
 - `review.md`: P1 first, then P2, then drafts to approve, then no-reply. Grouped by thread.
 - `review.html`: the same queue as a static page, one card per case, with a Why and a Source line on each card, Approve/Edit/Reject/Copy on drafts, a "Download decisions" CSV, team filters and keyboard shortcuts. Never sends anything.
-- Rows also carry `source` (e.g. `SR-40099, ticket export 07:00`), so an agent can check the facts, and `conflict` when the export says `scheduled` for a visit on or before the email's date but the customer says nobody came. That case goes to Dispatch (at least P2) and never gets the "scheduled" template.
+- Rows also carry `source` (e.g. `SR-40099, ticket export 07:00`), so an agent can check the facts, and `conflict` when the export says `scheduled` for a visit on or before the email's date but the customer says nobody came. If the visit window has already ended when they write, it's flagged `data_conflict` (the two sources disagree); if the window is still open, it's `visit_at_risk` (nobody has come *yet*). Both go to Dispatch (at least P2) and never get the "scheduled" template. SR-40112 is `visit_at_risk`: its emails came at 08:02, 09:41 and 12:22, before the 13:00 window end.
+
+Added later (rules that send more email to a person):
+- **Status needs a status word** (status, when, where is, confirm, update, following up, today/tomorrow, kab…) or the customer saying nobody came. A ticket number alone ("AC caught flames, SR-40087") is not a status question; with no other rule matching, it goes to a person (P3).
+- **More than one valid ticket in one email** goes to a person (P2 Support): a template would only answer the first.
+- **Reschedule** is its own category, checked after cancel, routed to Dispatch: P2 if the current visit is today or tomorrow, otherwise P3.
 - review.html counts **cases** everywhere (tiles = section counts; team pills sum to total cases), shows a match chip and the ticket data's age **relative to the email**, and gives every holding reply (m04, m21, m11) "Approve holding reply" / Edit / Copy, with no Reject, because a person still owns the case. The safety one's Approve is gated behind an "I've read this is a safety case" tick. Progress reads "N of 8 replies · N of 3 holding replies reviewed".
 - Print a summary to stdout, for example `24 messages → 9 draft-ready, 13 need a human (4 P1), 2 no reply`.
 
@@ -99,6 +104,7 @@ Totals: **9 DRAFT_READY, 13 NEEDS_HUMAN (P1: m01, m03, m07, m11, m15, m20), 2 NO
 - `vendor_invoice` needs an invoice word together with overdue / payment reminder / Pvt Ltd, **and no SR or KH reference**. Otherwise m08 ("Invoice also attached") would be filed as a supplier invoice.
 - `new_request` needs **no ticket reference at all**, valid or invalid. "booked" in m01 and m14 must not make them new requests.
 - Keywords match whole words, case-insensitively ("fire" must not match "fired").
+- Some keywords are listed only as phrases ('current lag', 'gas leak', 'jal gaya', 'extra charge', 'paise maange') because alone they are everyday words ('current status', 'AC gas refill', 'mere paise wapas').
 - The missed-slot rule doesn't fire on this sample (the last SR-40112 email is 12:22, before the 13:00 slot end). The P1 there comes from the 3-contact thread. The rule is still implemented and tested with a synthetic message.
 
 ## Tests (`tests/`), for the parts we'd least want to get wrong

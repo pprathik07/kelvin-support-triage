@@ -61,7 +61,7 @@ def classify(text, ticket_refs, order_ids, ticket, pii_found, rules=None):
     r = rules or DEFAULT_RULES
     has_ref = bool(ticket_refs or order_ids)
 
-    for category, key in (("safety", "safety"), ("misconduct", "misconduct"),
+    for category, key in (("safety", "safety"), ("misconduct", "misconduct"),  # always before anything else
                           ("legal_or_repeat_failure", "legal")):
         hits = _hits(r[key], text)
         if hits:
@@ -77,10 +77,15 @@ def classify(text, ticket_refs, order_ids, ticket, pii_found, rules=None):
         return "refund", "asks about a refund" + (f" for {order_ids[0]}" if order_ids else "")
     if r["cancel"].search(text):
         return "cancel", "asks to cancel"
+    m = r["reschedule"].search(text)
+    if m:
+        return "reschedule", f"mentions '{m.group(0).lower()}'"
     if "aadhaar" in pii_found or r["documents"].search(text):
         return "pii_documents", "sends personal documents" + (" (Aadhaar number found)" if "aadhaar" in pii_found else "")
     if not ticket_refs and r["new_request"].search(text):
         return "new_request", "asks for a new installation/booking"
-    if ticket_refs or r["status"].search(text):
+    # A ticket number alone doesn't make a status question ("AC caught flames, SR-40087"):
+    # it needs a status word, or the customer saying nobody came. Anything else goes to a person.
+    if r["status"].search(text) or r["no_show"].search(text):
         return "status", "asks about a service visit"
-    return "other", "no rule matched"
+    return "other", "no rule matched" + (" (has a ticket number but no status question)" if ticket_refs else "")

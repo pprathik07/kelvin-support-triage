@@ -2,7 +2,7 @@
 
 Sorts a support inbox, drafts replies from ticket data only, and sends every risky email to a person. **Nothing is ever sent automatically.**
 
-![The review page: urgent cases first, with the reason, the source and a data-conflict line on each card](docs/review-page.png)
+![The review page: urgent cases first, with the reason and the source on each card](docs/review-page.png)
 
 Live review page: <https://pprathik07.github.io/kelvin-support-triage/out/review.html>
 
@@ -18,7 +18,7 @@ Python 3.10+, standard library only: no installs and no API key. It writes `out/
 ## What it caught that auto-reply would have missed
 - **A burning microwave (m11).** It goes to a service manager today. The only reply allowed says keep it unplugged, don't use it, and a service manager will contact you today. Approve stays locked until someone ticks "I've read this is a safety case".
 - **A technician asking for ₹500 in cash (m20).** It goes to a manager, never to a template.
-- **SR-40112: three emails, and the export says "scheduled" while the customer says "Still nobody."** Both sides are shown as a data conflict, instead of replying "your visit is scheduled".
+- **SR-40112: three emails saying "Still nobody." while the export says the visit is today, 10 AM–1 PM.** The emails came before the window closed, so it's flagged **visit at risk** (a real data conflict only once the window has ended). Dispatch checks with the technician instead of the customer getting "your visit is scheduled".
 - **A full Aadhaar number in an email (m08).** It's masked before anything reads it, and flagged so technicians stop asking for it by email.
 
 ## How it decides
@@ -112,7 +112,7 @@ class node_outputs toneTeal
 ```
 python -m unittest discover -s tests -v
 ```
-61 tests guard what matters most:
+72 tests guard what matters most:
 - **No invented dates.** Every date and slot in a draft matches the ticket. "Tomorrow" is relative to the email. "Yes," appears only when the ticket confirms the day the customer asked about.
 - **No PII in the output.** The Aadhaar number and full phone number appear in no output file. I checked that this test fails when redaction is switched off.
 - **Risky emails reach a person.** Safety, misconduct, legal threats and repeat contacts are P1 with nothing ready to send.
@@ -123,7 +123,7 @@ The tests also cover the review page (counts add up, the safety lock holds, no r
 ## Decisions and trade-offs
 - **Rules, not a model.** Every decision has a reason a person can check, the same input always gives the same output, and it costs nothing to run. The price is that new phrasings need new keywords; anything the rules can't place goes to a person. A model could later suggest categories or wording from redacted text behind a `--llm` flag, but it would never supply dates.
 - **No server, no database.** The review page is one static HTML file, and decisions download as a CSV. At about 260 emails a day, a server would add ways to fail and give nothing back. In production the same logic runs per email through `triage_message()`, and drafts land in the helpdesk the team already uses.
-- **Drafts, not auto-send.** The client asked for auto-replies by Monday. The data shows why not yet: a safety risk, a cash demand, a legal threat, a ticket missing from the export, and a visit the export says is on while the customer says nobody came. Approving is one click, and the page records every edit, which is the evidence for turning auto-send on later.
+- **Drafts, not auto-send.** The client asked for auto-replies by Monday. The data shows why not yet: a safety risk, a cash demand, a legal threat, a ticket missing from the export, and a customer still waiting on a visit the export says is on. Approving is one click, and **Download decisions** saves a CSV of every approval and edit (the page itself keeps nothing after a reload, and warns before you close it). That CSV is the evidence for turning auto-send on later.
 - **m13 is P2, not P3.** The cancelled visit is the next afternoon, so waiting sends a technician out for nothing. I changed the expected table on purpose, before writing tests.
 
 ## Going live
@@ -154,6 +154,10 @@ I planned with an AI assistant first. I read the brief and the data, listed wher
 - Excel garbled ₹, so the CSVs now carry a BOM.
 - `run.py` failed outside its own folder.
 - Keyboard shortcuts ignored the case you had clicked.
+- A ticket number alone made an email a status question, so "AC caught flames, SR-40087" would have got "your visit is tomorrow". Status now needs a status word; anything else goes to a person.
+- An email naming two tickets was answered about the first one only. It now goes to a person.
+- SR-40112 was labelled a data conflict, but every email came before the visit window closed. It's now "visit at risk"; "data conflict" is kept for after the window ends.
+- The keyword lists missed common phrasings (dhuan, aag, flames, current lag raha, gas leak, demanded, paise maange) and had no reschedule category.
 
 ## Where I stopped
-Done: the pipeline, the review page, editable rules, `--bench`, 61 tests and the [client note](CLIENT_NOTE.md). Not done: the `--llm` mode and a screen recording.
+Done: the pipeline, the review page, editable rules, `--bench`, 72 tests and the [client note](CLIENT_NOTE.md). Not done: the `--llm` mode and a screen recording.

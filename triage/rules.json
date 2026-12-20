@@ -1,7 +1,8 @@
 {
-  "_how_to_edit": "Plain words or phrases, matched as whole words, any capitalisation. List each form you want caught (e.g. 'spark', 'sparks', 'sparking'). Categories are always checked in this fixed order, and the first match wins: safety, misconduct, legal, supplier invoice, sales, refund, cancel, documents, new request, status. After editing, run: python run.py, then python -m unittest.",
-  "safety": ["burning", "burnt", "burned", "burn", "smell", "smells", "smelling", "smelly", "smoke", "smoking", "smoky", "spark", "sparks", "sparking", "shock", "shocks", "shocked", "fire", "short circuit"],
-  "misconduct": ["rude", "cash", "extra money", "bribe", "behaviour", "behavior"],
+  "_how_to_edit": "Plain words or phrases, matched as whole words, any capitalisation. List each form you want caught (e.g. 'spark', 'sparks', 'sparking'). Categories are always checked in this fixed order, and the first match wins: safety, misconduct, legal, supplier invoice, sales, refund, cancel, reschedule, documents, new request, status. An email is a status question only if it uses a 'status' word; a ticket number alone is not enough. After editing, run: python run.py, then python -m unittest.",
+  "_why_phrases": "Some words are listed only as phrases because alone they are everyday words: 'current' (current status), 'gas' (AC gas refill), 'jal' (also means water), 'extra' and 'paise' (mere paise wapas = refund).",
+  "safety": ["burning", "burnt", "burned", "burn", "smell", "smells", "smelling", "smelly", "smoke", "smoking", "smoky", "spark", "sparks", "sparking", "shock", "shocks", "shocked", "fire", "short circuit", "flame", "flames", "aag", "dhuan", "dhua", "jal gaya", "jal gayi", "jal raha", "jal rahi", "current lag", "current laga", "current lagta", "current aa raha", "electric current", "gas leak", "gas leaking", "gas smell"],
+  "misconduct": ["rude", "cash", "extra money", "extra charge", "extra charges", "extra paise", "bribe", "behaviour", "behavior", "demanded", "paise maange", "paise mange", "paise mang"],
   "legal": ["consumer forum", "court", "legal", "lawyer", "third visit"],
   "repeat_failure": ["again"],
   "invoice": ["invoice"],
@@ -9,9 +10,10 @@
   "sales": ["partnership", "demo", "15 minutes"],
   "refund": ["refund", "refunds", "refunded", "money back"],
   "cancel": ["cancel", "cancelled", "canceled", "cancellation"],
+  "reschedule": ["reschedule", "rescheduled", "rescheduling", "postpone", "postponed", "another day", "different day", "another date", "different date", "change the date", "change the slot", "change the time", "date change", "kal nahi", "aaj nahi"],
   "documents": ["attaching", "document", "documents"],
   "new_request": ["install", "installation", "book", "booking"],
-  "status": ["status", "kab", "when", "scheduled", "confirm", "confirmed", "update"],
+  "status": ["status", "kab", "when", "where is", "scheduled", "confirm", "confirmed", "update", "following up", "follow up", "still waiting", "today", "tomorrow", "aayega", "hoga", "coming"],
   "no_show": ["nobody", "no one", "no-one", "not come", "didn't come", "did not come", "hasn't come", "has not come", "never came", "didn't turn up", "not turned up", "no show", "no-show", "nahi aaya", "nahi aya"],
   "hinglish": ["kab", "hai", "hain", "batao", "bhaiya", "aayega", "hoga", "kar", "rahe", "mera"]
 }
