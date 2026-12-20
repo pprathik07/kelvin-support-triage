@@ -1,0 +1,3 @@
+# Keep CSVs byte-for-byte as Python's csv module writes them (CRLF rows, BOM),
+# so a fresh `python run.py` leaves the committed out/triage.csv unchanged on any OS.
+*.csv -text
