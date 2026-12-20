@@ -1,0 +1,103 @@
+﻿id,received,subject,category,ticket_id,ticket_status,outcome,priority,route,reason,source,conflict,draft_reply,thread_key,flags,pii_redacted,body
+m01,2026-12-11T08:02:00+05:30,Where is my technician?,status,SR-40112,scheduled,NEEDS_HUMAN,P1,Dispatch,"Customer has written 3 times about SR-40112 today (m01, m07, m15). Contact them from the ticket; send one reply for the whole thread.","SR-40112, ticket export 07:00","Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · Customer: “Still nobody.” (m07, 09:41)",,SR-40112,data_conflict; repeat_contact,,My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.
+m02,2026-12-11T08:15:00+05:30,Refund,refund,,,NEEDS_HUMAN,P2,Refunds,"Refund question (KH-77821). No refund or order data was shared with us, so we can't answer it.",KH-77821: no order or refund data was shared,,,KH-77821,,,"I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821."
+m03,2026-12-11T08:31:00+05:30,washing machine leaking AGAIN,legal_or_repeat_failure,SR-39877,closed,NEEDS_HUMAN,P1,Service manager,"Repeat failure / legal threat (mentions 'third visit', 'consumer forum') on SR-39877. Manager to contact the customer. The phone number shown here ends in 1223; get the full number from the original email or ticket SR-39877.","SR-39877, ticket export 07:00",,,SR-39877,pii_redacted:phone,phone,This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [PHONE ••••••1223].
+m04,2026-12-11T08:47:00+05:30,technician kab aayega,status,SR-40130,unassigned,NEEDS_HUMAN,P2,Dispatch,SR-40130 has no technician assigned yet. Dispatch to assign; holding reply ready.,"SR-40130, ticket export 07:00",,"Hello!
+
+Sorry for the wait. Your refrigerator ticket SR-40130 is with us, but a technician is not assigned yet. Our team is checking and will send you the visit date soon.
+
+Regards,
+Kelvin Customer Support",SR-40130,lang:hinglish; holding_draft,,"Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain."
+m05,2026-12-11T09:05:00+05:30,Status of my service request,status,SR-40087,scheduled,DRAFT_READY,,Support,SR-40087 is 'scheduled' in the export; reply filled from the ticket.,"SR-40087, ticket export 07:00",,"Hello,
+
+Thank you for writing to us. As of this morning's update, the technician visit for your split AC (ticket SR-40087) is scheduled for tomorrow, Saturday 12 December, 2–5 PM.
+
+If this time no longer suits you, just reply to this email and our team will help.
+
+Regards,
+Kelvin Customer Support",SR-40087,,,"Hi, could you share the status of SR-40087? Thanks."
+m06,2026-12-11T09:20:00+05:30,Invoice 2291 – payment reminder,vendor_invoice,,,NO_CUSTOMER_REPLY,,Accounts payable,"Supplier invoice, not a customer. Forward to accounts.",Email text only (no ticket or order number),,,m06,,,"Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd."
+m07,2026-12-11T09:41:00+05:30,Re: Where is my technician?,status,SR-40112,scheduled,NEEDS_HUMAN,P1,Dispatch,"Customer has written 3 times about SR-40112 today (m01, m07, m15). Contact them from the ticket; send one reply for the whole thread.","SR-40112, ticket export 07:00","Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · Customer: “Still nobody.” (m07, 09:41)",,SR-40112,data_conflict; repeat_contact,,Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.
+m08,2026-12-11T10:02:00+05:30,Warranty claim documents,pii_documents,SR-40141,awaiting_documents,NEEDS_HUMAN,P2,Warranty,Customer emailed personal documents for SR-40141 (masked in this file). Handle the claim; stop asking customers to email Aadhaar.,"SR-40141, ticket export 07:00",,,SR-40141,pii_redacted:aadhaar; stop_collecting_aadhaar_by_email,aadhaar,Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [AADHAAR REDACTED]. Ticket SR-40141. Invoice also attached.
+m09,2026-12-11T10:18:00+05:30,When will my service happen,status,SR-40155,scheduled,DRAFT_READY,,Support,SR-40155 is 'scheduled' in the export; reply filled from the ticket.,"SR-40155, ticket export 07:00",,"Hello,
+
+Thank you for writing to us. As of this morning's update, the technician visit for your dishwasher (ticket SR-40155) is scheduled for Tuesday 15 December, 10 AM–1 PM.
+
+If this time no longer suits you, just reply to this email and our team will help.
+
+Regards,
+Kelvin Customer Support",SR-40155,,,Ticket SR-40155. Please confirm the date.
+m10,2026-12-11T10:33:00+05:30,Status,status,SR-40102,awaiting_part,DRAFT_READY,,Support,SR-40102 is 'awaiting_part' in the export; reply filled from the ticket.,"SR-40102, ticket export 07:00",,"Hello,
+
+Thank you for checking in. As of this morning's update, the repair for your chimney (ticket SR-40102) is waiting for a spare part, so there is no visit date yet.
+
+We'll write to you with a visit date as soon as the part arrives.
+
+Regards,
+Kelvin Customer Support",SR-40102,,,SR-40102 status please
+m11,2026-12-11T10:59:00+05:30,Burning smell from the microwave,safety,,,NEEDS_HUMAN,P1,Service manager,"Safety risk (mentions 'burning', 'smell', 'smelling'). A service manager must contact the customer today (reply to their email; there is no ticket yet).",Email text only (no ticket or order number),,"Hello,
+
+Please keep the appliance unplugged.
+Please don't use it.
+A service manager will contact you today.
+
+Regards,
+Kelvin Customer Support",m11,holding_draft,,"The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October."
+m12,2026-12-11T11:14:00+05:30,Service request status,status,SR-40099,scheduled,DRAFT_READY,,Support,"SR-40099 is 'scheduled' in the export; reply filled from the ticket. 2 emails about SR-40099 (m12, m22): send one reply, opening with an apology. Opens with 'Yes,': the customer asked “Is it tomorrow or not?” and the ticket confirms it.","SR-40099, ticket export 07:00",,"Hello,
+
+Sorry we didn't reply sooner. Yes, as of this morning's update, the technician visit for your refrigerator (ticket SR-40099) is scheduled for tomorrow, Saturday 12 December, 10 AM–1 PM.
+
+If this time no longer suits you, just reply to this email and our team will help.
+
+Regards,
+Kelvin Customer Support",SR-40099,,,Can you tell me when SR-40099 is scheduled? I need to take leave from work.
+m13,2026-12-11T11:40:00+05:30,Cancel my service request,cancel,SR-40126,scheduled,NEEDS_HUMAN,P2,Dispatch,"Cancel SR-40126: visit is tomorrow, Saturday 12 December, 2–5 PM. Cancel it before a technician is sent. (This tool never changes tickets.)","SR-40126, ticket export 07:00",,,SR-40126,,,"Please cancel SR-40126, I got it fixed locally."
+m14,2026-12-11T12:05:00+05:30,Status update needed,status,SR-4011,invalid_id,DRAFT_READY,,Support,Ticket number 'SR-4011' is not 5 digits. Ask the customer to confirm it (not guessed).,SR-4011: not a valid ticket number,,"Hello,
+
+Thank you for writing to us. The ticket number in your message, ""SR-4011"", looks incomplete: our ticket numbers are ""SR-"" followed by 5 digits.
+
+Could you reply with the full ticket number? We'll check the status for you straight away.
+
+Regards,
+Kelvin Customer Support",m14,invalid_ticket_id,,"SR-4011 status please, booked on Monday."
+m15,2026-12-11T12:22:00+05:30,Re: Re: Where is my technician?,status,SR-40112,scheduled,NEEDS_HUMAN,P1,Dispatch,"Customer has written 3 times about SR-40112 today (m01, m07, m15). Contact them from the ticket; send one reply for the whole thread.","SR-40112, ticket export 07:00","Ticket export: scheduled for today, Friday 11 December, 10 AM–1 PM · Customer: “Still nobody.” (m07, 09:41)",,SR-40112,data_conflict; repeat_contact,,Third mail. SR-40112. I took the day off for this. Very disappointed.
+m16,2026-12-11T12:48:00+05:30,Partnership,sales_spam,,,NO_CUSTOMER_REPLY,,Ignore,"Sales pitch, not a customer.",Email text only (no ticket or order number),,,m16,,,"Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%."
+m17,2026-12-11T13:10:00+05:30,Technician visit,status,SR-40144,scheduled,DRAFT_READY,,Support,"SR-40144 is 'scheduled' in the export; reply filled from the ticket. Opens with 'Yes,': the customer asked “My service SR-40144 - is it confirmed for tomorrow?” and the ticket confirms it.","SR-40144, ticket export 07:00",,"Hello,
+
+Yes, as of this morning's update, the technician visit for your split AC (ticket SR-40144) is scheduled for tomorrow, Saturday 12 December, 2–5 PM.
+
+If this time no longer suits you, just reply to this email and our team will help.
+
+Regards,
+Kelvin Customer Support",SR-40144,,,My service SR-40144 - is it confirmed for tomorrow?
+m18,2026-12-11T13:36:00+05:30,Refund status KH-77960,refund,,,NEEDS_HUMAN,P2,Refunds,"Refund question (KH-77960). No refund or order data was shared with us, so we can't answer it.",KH-77960: no order or refund data was shared,,,KH-77960,,,Returned the air fryer last week. When will I get my money back?
+m19,2026-12-11T14:02:00+05:30,Status,status,SR-40118,scheduled,DRAFT_READY,,Support,SR-40118 is 'scheduled' in the export; reply filled from the ticket.,"SR-40118, ticket export 07:00",,"Hello,
+
+Thank you for writing to us. As of this morning's update, the technician visit for your water purifier (ticket SR-40118) is scheduled for Sunday 13 December, 10 AM–1 PM.
+
+If this time no longer suits you, just reply to this email and our team will help.
+
+Regards,
+Kelvin Customer Support",SR-40118,,,"Hi, SR-40118, any update?"
+m20,2026-12-11T14:25:00+05:30,Wrong technician behaviour,misconduct,SR-40093,closed,NEEDS_HUMAN,P1,Service manager,"Possible technician misconduct (mentions 'behaviour', 'rude', 'cash') on SR-40093. Manager to investigate; do not send a template.","SR-40093, ticket export 07:00",,,SR-40093,,,The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?
+m21,2026-12-11T15:01:00+05:30,Service date?,status,SR-40160,not_in_export,NEEDS_HUMAN,P2,Support,SR-40160 is not in the 07:00 export; it may be new. Check the live system (don't tell the customer it doesn't exist).,SR-40160: not in the 07:00 ticket export,,"Hello,
+
+Thank you for writing to us about ticket SR-40160. We're checking the latest details for this request and will reply with your visit information shortly.
+
+Regards,
+Kelvin Customer Support",SR-40160,holding_draft; not_in_export,,"Ticket SR-40160, when is the visit?"
+m22,2026-12-11T15:30:00+05:30,Status please,status,SR-40099,scheduled,DRAFT_READY,,Support,"SR-40099 is 'scheduled' in the export; reply filled from the ticket. 2 emails about SR-40099 (m12, m22): send one reply, opening with an apology. Opens with 'Yes,': the customer asked “Is it tomorrow or not?” and the ticket confirms it.","SR-40099, ticket export 07:00",,"Hello,
+
+Sorry we didn't reply sooner. Yes, as of this morning's update, the technician visit for your refrigerator (ticket SR-40099) is scheduled for tomorrow, Saturday 12 December, 10 AM–1 PM.
+
+If this time no longer suits you, just reply to this email and our team will help.
+
+Regards,
+Kelvin Customer Support",SR-40099,repeat_contact,,SR-40099 again. Is it tomorrow or not?
+m23,2026-12-11T16:12:00+05:30,Geyser installation,new_request,,,NEEDS_HUMAN,P3,Support,New installation/booking request. There's no installation process in the data we have.,Email text only (no ticket or order number),,,m23,,,I want to book installation for a new geyser I bought from Amazon. How do I do that?
+m24,2026-12-11T16:40:00+05:30,service request,status,SR-40133,scheduled,DRAFT_READY,,Support,SR-40133 is 'scheduled' in the export; reply filled from the ticket.,"SR-40133, ticket export 07:00",,"Hello!
+
+Your microwave visit for ticket SR-40133 is on Monday 14 December, 2–5 PM (as of this morning's update). Thank you!
+
+Regards,
+Kelvin Customer Support",SR-40133,lang:hinglish,,sr 40133 kab hoga please batao
