@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.claude/
+# Personal planning notes, kept locally, not part of the solution
+dev-docs/
